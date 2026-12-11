@@ -1,0 +1,41 @@
+LR ONLINE SURAKSHIT RAKHNE KE LIYE (Supabase - free)
+=====================================================
+Laptop (offline) par app LR ko lr.db file mein rakhti hai - wahan Supabase ki zaroorat nahi.
+  DHYAAN: customer ke laptop wale software mein SUPABASE_KEY kabhi na daalein.
+Streamlit Cloud par file har restart / GitHub update par mit jaati hai, isliye online ke liye Supabase lagayein.
+
+EK SUPABASE PROJECT - SAB CUSTOMERS (har customer ka alag table)
+----------------------------------------------------------------
+Ek hi Supabase URL + key sab customers ke apps mein chalegi. Bas har customer ke app ko
+alag table ka naam dein, taaki kisi ka LR / password doosre se na mile.
+
+Naya customer jodne ke steps:
+1. Table ka naam tay karein - sirf chhote English akshar, number aur _ (jaise: lr_ahmedabad, lr_jaibajrang).
+2. supabase.com > aapka project > SQL Editor > New query mein ye paste karke Run karein
+   (lr_ahmedabad ki jagah us customer ka table naam likhein):
+
+   create table if not exists public.lr_ahmedabad (
+     lr_no text primary key,
+     data text not null,
+     updated timestamptz default now()
+   );
+   alter table public.lr_ahmedabad enable row level security;
+   grant all on table public.lr_ahmedabad to service_role;
+
+3. Us customer ke Streamlit app > Settings > Secrets mein ye 3 lines:
+
+   SUPABASE_URL = "https://xxxx.supabase.co"
+   SUPABASE_KEY = "service_role / sb_secret wali key"
+   SUPABASE_TABLE = "lr_ahmedabad"
+
+4. App reboot karein. "Saved LR" page par "Storage: Supabase ... table: lr_ahmedabad" dikhna chahiye.
+   Table banana bhool gaye to app khud SQL dikha dega - wahi SQL Editor mein Run kar dein.
+
+Har customer ka password bhi uske apne table mein rehta hai, isliye pehli baar app kholne par
+naya password banana padega.
+
+PURANA APP (Jai Bajrang / cetolr): uske Secrets mein SUPABASE_TABLE na likhein - wo pehle ki tarah
+"lr_store" table hi use karega aur purane saare LR waise hi milenge.
+
+Dhyaan: key kisi ko na dein aur GitHub par kabhi na daalein, sirf Secrets mein rakhein.
+Free plan: 500 MB database (sab customers milakar lagbhag 2-3 lakh LR), 1 hafta koi kaam na ho to project pause.
