@@ -221,3 +221,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Har customer ka apna signature/logo app ke Company Details se upload hota hai
+signature.png
+logo.png
