@@ -12,7 +12,7 @@ from playwright.sync_api import sync_playwright, TimeoutError as PWTimeout
 
 # Voice to LR (Gujarati) app ka link yahan daalein (GitHub par is file ko ✏️ edit karke)
 APP_URLS = [
-    # "https://aapka-gujarati-app.streamlit.app/",
+    "https://ahemdabad-transport-voice-to-lr.streamlit.app/",
 ]
 
 WAKE_BUTTON = re.compile(r"get this app back up", re.I)
